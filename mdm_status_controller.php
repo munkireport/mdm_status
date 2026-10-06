@@ -150,7 +150,7 @@ class Mdm_status_controller extends Module_controller
     public function get_button_widget($column)
     {
         // Remove non-column name characters
-        $column = preg_replace("/[^A-Za-z0-9_\-]]/", '', $column);
+        $column = preg_replace("/[^A-Za-z0-9_\-]/", '', $column);
 
         $sql = "SELECT COUNT(CASE WHEN ".$column." = '1' THEN 1 END) AS Yes,
             COUNT(CASE WHEN ".$column." = '0' THEN 1 END) AS No
@@ -175,7 +175,7 @@ class Mdm_status_controller extends Module_controller
     public function get_scroll_widget($column)
     {
         // Remove non-column name characters
-        $column = preg_replace("/[^A-Za-z0-9_\-]]/", '', $column);
+        $column = preg_replace("/[^A-Za-z0-9_\-]/", '', $column);
 
         $sql = "SELECT COUNT(CASE WHEN ".$column." <> '' AND ".$column." IS NOT NULL THEN 1 END) AS count, ".$column." 
                 FROM mdm_status
@@ -197,7 +197,7 @@ class Mdm_status_controller extends Module_controller
     public function get_data($serial = '')
     {
         // Remove non-serial number characters
-        $serial = preg_replace("/[^A-Za-z0-9_\-]]/", '', $serial);
+        $serial = preg_replace("/[^A-Za-z0-9_\-]/", '', $serial);
 
         $out = array();
 
@@ -218,7 +218,7 @@ class Mdm_status_controller extends Module_controller
     public function get_tab_data($serial_number = '')
     {
         // Remove non-serial number characters
-        $serial_number = preg_replace("/[^A-Za-z0-9_\-]]/", '', $serial_number);
+        $serial_number = preg_replace("/[^A-Za-z0-9_\-]/", '', $serial_number);
         
         $sql = "SELECT  `mdm_enrolled`, `is_user_approved`, `is_supervised`, `mdm_enrolled_via_dep`, `is_user_enrollment`, `denies_activation_lock`, `mdm_server_url`, `last_mdm_kickstart`, `last_software_update_kickstart`, `org_name`, `org_department`, `org_phone`, `org_email`, `org_support_email`, `org_address_full`, `org_country`, `original_os_version`
                     FROM `mdm_status`
