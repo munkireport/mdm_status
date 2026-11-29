@@ -1,5 +1,5 @@
 <div class="col-lg-4">
-    <h4><i class="fa fa-gear"></i> <span data-i18n="mdm_status.title"></span></h4>
+    <h4><i class="fa fa-gear"></i> <span data-i18n="mdm_status.title"></span><a data-toggle="tab" title="MDM Status" class="btn btn-xs pull-right" href="#mdm_status-tab" aria-expanded="false"><i class="fa fa-arrow-right"></i></a></h4>
     <table id="mdm_status-data" class="table"></table>
 </div>
 
@@ -7,16 +7,17 @@
 $(document).on('appReady', function(){
     // Get mdm_status data
     $.getJSON( appUrl + '/module/mdm_status/get_data/' + serialNumber, function( data ) {
+        var tableHtml = [];
 
         // Check if we have data
         if( data.length == 0 ){
-            $('#mdm_status-data')
-                .append($('<tbody>')
-                    .append($('<tr>')
-                        .append($('<th>')
-                            .text(i18n.t('mdm_status.enrolled_in_mdm')))
-                        .append($('<td>')
-                            .text(i18n.t('no')))));
+            tableHtml.push(
+                '<tbody><tr><th>' +
+                i18n.t('mdm_status.enrolled_in_mdm') +
+                '</th><td>' +
+                i18n.t('no') +
+                '</td></tr></tbody>'
+            );
         } else {
 
             $.each(data, function(index, item){
@@ -35,25 +36,17 @@ $(document).on('appReady', function(){
                     item.mdm_enrolled_via_dep = '<span class="label label-danger">'+i18n.t('no')+'</span>'
                 }
 
-                $('#mdm_status-data')
-                    .append($('<tbody>')
-                        .append($('<tr>')
-                            .append($('<th>')
-                                .text(i18n.t('mdm_status.enrolled_in_mdm')))
-                            .append($('<td>')
-                                .html(item.mdm_enrolled)))
-                        .append($('<tr>')
-                            .append($('<th>')
-                                .text(i18n.t('mdm_status.mdm_enrolled_via_dep')))
-                            .append($('<td>')
-                                .html(item.mdm_enrolled_via_dep)))
-                        .append($('<tr>')
-                            .append($('<th>')
-                                .text(i18n.t('mdm_status.mdm_server_url')))
-                            .append($('<td>')
-                                .text(item.mdm_server_url))));
+                tableHtml.push(
+                    '<tbody>' +
+                        '<tr><th>' + i18n.t('mdm_status.enrolled_in_mdm') + '</th><td>' + item.mdm_enrolled + '</td></tr>' +
+                        '<tr><th>' + i18n.t('mdm_status.mdm_enrolled_via_dep') + '</th><td>' + item.mdm_enrolled_via_dep + '</td></tr>' +
+                        '<tr><th>' + i18n.t('mdm_status.mdm_server_url') + '</th><td>' + $('<div>').text(item.mdm_server_url || '').html() + '</td></tr>' +
+                    '</tbody>'
+                );
             });
         }
+
+        $('#mdm_status-data').html(tableHtml.join(''));
     });
 });
 </script>

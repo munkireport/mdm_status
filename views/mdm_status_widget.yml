@@ -4,6 +4,7 @@ api_url: /module/mdm_status/get_mdm_stats
 i18n_title: mdm_status.mdm_enrollment
 icon: fa-cogs
 listing_link: /show/listing/mdm_status/mdm_status
+i18n_tooltip: "Red: not enrolled. Yellow: non–User Approved. Green: User Approved or DEP."
 buttons:
   - label: mdm_no
     i18n_label: mdm_status.not_enrolled

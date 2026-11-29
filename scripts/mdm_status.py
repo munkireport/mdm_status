@@ -22,10 +22,8 @@ def get_mdm_server_url():
 
     mdm_server_url = ''
     try:
-        try:
-            plist = plistlib.readPlistFromString(output)
-        except AttributeError as e:
-            plist = plistlib.loads(output)
+        # tested with python 3.12.1
+        plist = plistlib.loads(output)
     except: # pylint: disable=bare-except
         plist = {'_computerlevel': []}
 
@@ -39,7 +37,7 @@ def get_mdm_server_url():
                 if profile_type == 'com.apple.mdm':
                     try:
                         mdm_full_server_url = item_content['PayloadContent']['ServerURL']
-                        mdm_server_url = re.match(r'http.?:\/\/[\S]+(?=\/)', mdm_full_server_url).group()
+                        mdm_server_url = re.match(r'http.?://[\S]+(?=/)', mdm_full_server_url).group()
                     except KeyError:
                         mdm_server_url = ''
     except KeyError:
@@ -90,12 +88,10 @@ def get_mdm_status_legacy():
     (dep_output, unused_error) = dep_proc.communicate()
 
     mdm_enrolled_via_dep = ''
-    mdm_enrollment = ''
+    mdm_enrolled = 'No'
     try:
-        try:
-            plist = plistlib.readPlistFromString(output)
-        except AttributeError as e:
-            plist = plistlib.loads(output)
+        # tested with python 3.12.1
+        plist = plistlib.loads(output)
     except: # pylint: disable=bare-except
         plist = {'_computerlevel': []}
 
@@ -108,8 +104,6 @@ def get_mdm_status_legacy():
                     profile_type = ''
                 if profile_type == 'com.apple.mdm':
                     mdm_enrolled = "Yes (User Approved)"
-                else:
-                    mdm_enrolled =  "No"
     except KeyError:
         mdm_enrolled =  "No"
         mdm_enrolled_via_dep = "No"
@@ -117,7 +111,8 @@ def get_mdm_status_legacy():
     try:
         if "ConfigurationURL" in dep_output.decode():
             mdm_enrolled_via_dep = "Yes"
-        else: 
+        else:
+            # tip v3.11 — local previously set Yes here too (bug)
             mdm_enrolled_via_dep = "No"
     except:
             mdm_enrolled_via_dep = "No"
@@ -258,12 +253,10 @@ def main():
                     pass
 
     # Write mdm status results to cache
+    # tested with python 3.12.1
     cachedir = '%s/cache' % os.path.dirname(os.path.realpath(__file__))
     output_plist = os.path.join(cachedir, 'mdm_status.plist')
-    try:
-        plistlib.writePlist(result, output_plist)
-    except:
-        with open(output_plist, 'wb') as fp:
+    with open(output_plist, 'wb') as fp:
             plistlib.dump(result, fp, fmt=plistlib.FMT_XML)
 
 if __name__ == "__main__":

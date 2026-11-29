@@ -1,6 +1,6 @@
 <div class="col-md-4">
     <div class="panel panel-default">
-        <div class="panel-heading">
+        <div class="panel-heading" data-container="body" data-i18n="[title]mdm_status.tooltips.org_name">
             <h3 class="panel-title"><i class="fa fa-building-o"></i>
                 <span data-i18n="mdm_status.org_name"></span>
                 <list-link data-url="/show/listing/mdm_status/mdm_status"></list-link>

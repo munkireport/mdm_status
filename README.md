@@ -40,6 +40,7 @@ The table contains the following information:
 * org_address - string - Organization's address
 * org_city - string - Organization's city
 * org_country - string - Organization's country
+* org_department - string - Organization's department
 * org_email - string - Organization's email address
 * org_magic - string - Organization's magic (short name)
 * org_name - string - Organization's name

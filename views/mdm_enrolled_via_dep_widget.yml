@@ -4,6 +4,7 @@ api_url: /module/mdm_status/get_mdm_enrolled_via_dep_stats
 i18n_title: mdm_status.mdm_enrolled_via_dep_status
 icon: fa-cogs
 listing_link: /show/listing/mdm_status/mdm_status
+i18n_tooltip: "Red: not in DEP/ADE. Green: assigned for automated enrollment."
 buttons:
   - label: not_dep_enrolled
     i18n_label: mdm_status.dep_not_assigned
