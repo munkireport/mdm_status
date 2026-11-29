@@ -1,6 +1,6 @@
 <div class="col-lg-4 col-md-6">
     <div class="panel panel-default" id="user-approved-status-widget">
-        <div class="panel-heading" data-container="body" title="">
+        <div class="panel-heading" data-container="body" data-i18n="[title]mdm_status.tooltips.user_approved">
             <h3 class="panel-title"><i class="fa fa-cogs"></i>
                 <span data-i18n="mdm_status.mdm_user_approved"></span>
                 <list-link data-url="/show/listing/mdm_status/mdm_status"></list-link>

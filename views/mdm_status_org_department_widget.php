@@ -1,6 +1,6 @@
 <div class="col-md-4">
     <div class="panel panel-default">
-        <div class="panel-heading">
+        <div class="panel-heading" data-container="body" title="Shows MDM organization departments across all clients. Displays a pie chart with the count of clients for each department.">
             <h3 class="panel-title"><i class="fa fa-object-group"></i>
                 <span data-i18n="mdm_status.org_department"></span>
                 <list-link data-url="/show/listing/mdm_status/mdm_status"></list-link>
